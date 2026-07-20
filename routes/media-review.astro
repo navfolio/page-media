@@ -7,7 +7,7 @@ import {
   Footer,
   getHtmlLang,
   getSiteConfig,
-  getUiText,
+  getI18n,
 } from 'virtual:navfolio/page-runtime';
 
 type MediaType = 'book' | 'film' | 'series' | 'album' | 'podcast';
@@ -38,7 +38,14 @@ export async function getStaticPaths() {
 const media = Astro.props as MediaEntry;
 const { Content } = await render(media as never);
 const siteConfig = await getSiteConfig();
-const ui = getUiText(siteConfig);
+const i18n = getI18n(siteConfig);
+const ui = {
+  media: {
+    backToShelf: i18n.t('media.backToShelf'), ratingLabel: i18n.t('media.ratingLabel'),
+    types: Object.fromEntries(['book', 'film', 'series', 'album', 'podcast'].map((type) => [type, i18n.t(`media.types.${type}`)])) as Record<MediaType, string>,
+    reviewKinds: Object.fromEntries(['book', 'film', 'series', 'album', 'podcast'].map((type) => [type, i18n.t(`media.reviewKinds.${type}`)])) as Record<MediaType, string>,
+  },
+};
 const htmlLang = getHtmlLang(siteConfig);
 const mediaRoute = parentRoute(Astro.url.pathname, media.id);
 const coverSrc =

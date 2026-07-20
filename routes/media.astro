@@ -6,7 +6,7 @@ import {
   Footer,
   getHtmlLang,
   getSiteConfig,
-  getUiText,
+  getI18n,
 } from 'virtual:navfolio/page-runtime';
 import MediaShelf from '@navfolio/mdx-components/MediaShelf.astro';
 
@@ -32,7 +32,13 @@ type MediaEntry = {
 
 const siteConfig = await getSiteConfig();
 const { site, theme, pages } = siteConfig;
-const ui = getUiText(siteConfig);
+const i18n = getI18n(siteConfig);
+const ui = {
+  media: {
+    shelf: i18n.t('media.shelf'), browse: i18n.t('media.browse'), sectionsLabel: i18n.t('media.sectionsLabel'), empty: i18n.t('media.empty'), readReview: i18n.t('media.readReview'),
+    sections: { books: i18n.t('media.sections.books'), booksNote: i18n.t('media.sections.booksNote'), films: i18n.t('media.sections.films'), filmsNote: i18n.t('media.sections.filmsNote'), music: i18n.t('media.sections.music'), musicNote: i18n.t('media.sections.musicNote') },
+  },
+};
 const htmlLang = getHtmlLang(siteConfig);
 const palette = theme.palette;
 const configuredMedia = (pages as Record<string, unknown>).media;
