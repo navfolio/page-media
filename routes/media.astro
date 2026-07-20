@@ -4,10 +4,10 @@ import {
   BaseHead,
   BlogTopNav,
   Footer,
-  SmartImage,
   getHtmlLang,
   getSiteConfig,
 } from 'virtual:navfolio/page-runtime';
+import MediaShelf from '@navfolio/mdx-components/MediaShelf.astro';
 
 type MediaType = 'book' | 'film' | 'series' | 'album' | 'podcast';
 type MediaStatus = 'completed' | 'in-progress' | 'planned' | 'abandoned';
@@ -68,9 +68,6 @@ function isPageMeta(value: unknown): value is { title: string; subtitle: string;
   );
 }
 
-function ratingLabel(rating: number | undefined) {
-  return rating ? ` · ${'★'.repeat(Math.round(rating))}` : '';
-}
 ---
 
 <!doctype html>
@@ -92,17 +89,6 @@ function ratingLabel(rating: number | undefined) {
       .media-section-heading { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; margin-bottom: 20px; }
       .media-section-heading h2 { margin: 0; color: var(--paper-ink); font-size: clamp(1.45rem, 3vw, 2rem); font-weight: 400; }
       .media-count { color: var(--paper-ink-faint); font-size: 0.7rem; }
-      .media-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 2vw, 22px) 14px; }
-      .media-card { min-width: 0; color: inherit; text-decoration: none; }
-      .media-cover { position: relative; display: grid; overflow: hidden; place-items: center; aspect-ratio: 2 / 3; margin: 0 0 10px; border: 1px solid var(--paper-line); border-radius: 7px; background: var(--paper-surface-muted); color: var(--paper-ink-faint); }
-      .media-card[data-type='film'] .media-cover, .media-card[data-type='series'] .media-cover { aspect-ratio: 16 / 10; }
-      .media-card[data-type='album'] .media-cover, .media-card[data-type='podcast'] .media-cover { aspect-ratio: 1; }
-      .media-cover :global(img) { width: 100%; height: 100%; border-radius: inherit; object-fit: cover; transition: transform 180ms ease, opacity 180ms ease; }
-      .media-card:hover .media-cover :global(img) { opacity: 0.9; transform: scale(1.025); }
-      .media-cover-placeholder { font-family: var(--font-meta); font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; }
-      .media-card-title { display: block; overflow: hidden; color: var(--paper-ink); font-family: var(--font-ui-label); font-size: 0.87rem; font-weight: 500; line-height: 1.4; text-overflow: ellipsis; white-space: nowrap; }
-      .media-meta { display: block; overflow: hidden; margin-top: 3px; color: var(--paper-ink-faint); font-size: 0.64rem; line-height: 1.5; text-overflow: ellipsis; white-space: nowrap; }
-      .media-card:hover .media-card-title { color: var(--paper-accent); }
       .media-empty { margin: 0; color: var(--paper-ink-faint); font-family: var(--font-meta); font-size: 0.76rem; }
       .media-nav { align-self: start; position: sticky; top: 102px; border-left: 1px solid var(--paper-line); padding-left: 16px; }
       .media-nav p { margin: 0 0 8px; color: var(--paper-ink-faint); font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; }
@@ -112,9 +98,8 @@ function ratingLabel(rating: number | undefined) {
       .media-mobile-nav { display: none; margin: 0 0 28px; border-bottom: 1px solid var(--paper-line); }
       .media-mobile-nav a { display: inline-flex; gap: 7px; padding: 8px 16px 10px 0; color: var(--paper-ink-faint); font-family: var(--font-meta); font-size: 0.72rem; text-decoration: none; }
       .media-mobile-nav a[aria-current='true'] { color: var(--paper-ink); font-weight: 600; }
-      @media (max-width: 760px) { main { padding-top: 98px; } .media-layout { display: block; } .media-nav { display: none; } .media-mobile-nav { display: block; } .media-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-      @media (max-width: 430px) { .media-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .media-cover :global(img) { transition: none; } }
+      @media (max-width: 760px) { main { padding-top: 98px; } .media-layout { display: block; } .media-nav { display: none; } .media-mobile-nav { display: block; } }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
     </style>
   </head>
   <body>
@@ -134,25 +119,21 @@ function ratingLabel(rating: number | undefined) {
           {sections.map((section) => (
             <section class="media-section" id={section.id} data-media-section>
               <div class="media-section-heading"><h2>{section.label}</h2><span class="media-count">{section.items.length} · {section.description}</span></div>
-              {section.items.length ? <div class="media-grid">
-                {section.items.map((entry) => {
-                  const cardContent = <>
-                    <figure class="media-cover">
-                      {entry.data.cover ? <SmartImage src={entry.data.cover} alt={`${entry.data.title} cover`} widths={[240, 480]} sizes="(max-width: 760px) 30vw, 190px" loading="lazy" /> : <span class="media-cover-placeholder">{entry.data.type}</span>}
-                    </figure>
-                    <strong class="media-card-title">{entry.data.title}</strong>
-                    <span class="media-meta">{entry.data.creator}{ratingLabel(entry.data.rating)}</span>
-                  </>;
-
-                  return entry.data.externalUrl ? (
-                    <a class="media-card" data-type={entry.data.type} href={entry.data.externalUrl} target="_blank" rel="noreferrer">
-                      {cardContent}
-                    </a>
-                  ) : (
-                    <article class="media-card" data-type={entry.data.type}>{cardContent}</article>
-                  );
-                })}
-              </div> : <p class="media-empty">Nothing collected here yet.</p>}
+              {section.items.length ? (
+                <MediaShelf
+                  columns={4}
+                  items={section.items.map((entry) => ({
+                    title: entry.data.title,
+                    creator: entry.data.creator,
+                    type: entry.data.type,
+                    cover: entry.data.cover,
+                    rating: entry.data.rating,
+                    href: entry.data.externalUrl,
+                  }))}
+                />
+              ) : (
+                <p class="media-empty">Nothing collected here yet.</p>
+              )}
             </section>
           ))}
         </div>
