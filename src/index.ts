@@ -16,6 +16,7 @@ export function mediaModule(options: MediaModuleOptions = {}) {
       href: route,
     },
     collections: ['media'],
+    i18n: mediaI18n,
     routes: [
       {
         entrypoint: new URL('../routes/media.astro', import.meta.url),
@@ -50,3 +51,4 @@ tags: []
 function escapeYamlString(value: string) {
   return value.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
 }
+import { mediaI18n } from './i18n.js';

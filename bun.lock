@@ -5,6 +5,7 @@
     "": {
       "name": "@navfolio/page-media",
       "dependencies": {
+        "@navfolio/core": "github:navfolio/core",
         "@navfolio/mdx-components": "github:navfolio/mdx-components",
       },
       "devDependencies": {
@@ -205,6 +206,8 @@
     "@mermaid-js/parser": ["@mermaid-js/parser@1.2.0", "https://bnpm.byted.org/@mermaid-js/parser/-/parser-1.2.0.tgz", { "dependencies": { "@chevrotain/types": "~11.1.2" } }, "sha512-oYPyv8A4As1yH5Bx+04iQEQxXuIQDe0GKCNSRgao6z8AM9jixXIfP0vsppRLvGf+nKIOb9/LdpWA4YuJiVvESA=="],
 
     "@napi-rs/wasm-runtime": ["@napi-rs/wasm-runtime@1.1.6", "https://bnpm.byted.org/@napi-rs/wasm-runtime/-/wasm-runtime-1.1.6.tgz", { "dependencies": { "@tybys/wasm-util": "^0.10.3" }, "peerDependencies": { "@emnapi/core": "^1.7.1", "@emnapi/runtime": "^1.7.1" } }, "sha512-ZLv/JdUfkvOy9eCnnBaGfiO+XimbjebAeO+MRQqD/B+FR1tnRN0tpKSJHRbE8sFfS6aqsXZ67TQjfwfsxULVbg=="],
+
+    "@navfolio/core": ["@navfolio/core@github:navfolio/core#cab4160", {}, "navfolio-core-cab4160", "sha512-SxIjZSqvjimn5jD2Ps0XBeDzmOuuvo/t83N4G1o9oYtmi8dhtfy8wVFdAcT/g+lUg8O89lt2uO6GIiIGJsfIpw=="],
 
     "@navfolio/mdx-components": ["@navfolio/mdx-components@github:navfolio/mdx-components#0cd50f8", { "dependencies": { "fast-xml-parser": "^5.3.3" }, "peerDependencies": { "astro": "^5.0.0 || ^6.0.0 || ^7.0.0", "lucide-astro": "^0.556.0", "mermaid": "^11.0.0" } }, "navfolio-mdx-components-0cd50f8", "sha512-v/y/2QGw4ntssVlb23Q3yD1IoxttnCqD0DLz7/ntTZ+36vPO4pfMkviuWOVXiFDzkO4kNFwN8mN0xK7wsLuJYA=="],
 

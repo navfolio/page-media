@@ -12,6 +12,7 @@ export declare function mediaModule(options?: MediaModuleOptions): {
         href: string;
     };
     collections: string[];
+    i18n: import("@navfolio/core").NavfolioI18nContribution;
     routes: ({
         entrypoint: URL;
         prerender: boolean;
