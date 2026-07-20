@@ -100,7 +100,7 @@ function parentRoute(pathname: string, id: string) {
   :global(html) { background: var(--paper-bg); }
   :global(.media-review-page) { min-height: 100vh; background: var(--paper-detail-bg); color: var(--paper-ink); }
   main { width: min(100%, 920px); margin: 0 auto; padding: clamp(102px, 13vw, 148px) var(--layout-page-gutter) 88px; }
-  article { max-width: 760px; }
+  article { width: 100%; }
   .media-review-back { display: inline-flex; margin-bottom: clamp(28px, 5vw, 46px); color: var(--paper-ink-faint); font-family: var(--font-meta); font-size: .72rem; text-decoration: none; }
   .media-review-back:hover { color: var(--paper-accent); }
   .media-review-header { display: grid; grid-template-columns: clamp(128px, 23vw, 190px) minmax(0, 1fr); gap: clamp(22px, 5vw, 42px); align-items: end; padding-bottom: clamp(32px, 6vw, 52px); border-bottom: 1px solid var(--paper-line); }
