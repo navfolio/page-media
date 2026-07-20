@@ -6,6 +6,7 @@ import {
   Footer,
   getHtmlLang,
   getSiteConfig,
+  getUiText,
 } from 'virtual:navfolio/page-runtime';
 import MediaShelf from '@navfolio/mdx-components/MediaShelf.astro';
 
@@ -22,6 +23,7 @@ type MediaEntry = {
     draft?: boolean;
     cover?: ImageMetadata | string;
     rating?: number;
+    review?: boolean;
     tags?: string[];
     externalUrl?: string;
   };
@@ -30,6 +32,7 @@ type MediaEntry = {
 
 const siteConfig = await getSiteConfig();
 const { site, theme, pages } = siteConfig;
+const ui = getUiText(siteConfig);
 const htmlLang = getHtmlLang(siteConfig);
 const palette = theme.palette;
 const configuredMedia = (pages as Record<string, unknown>).media;
@@ -44,11 +47,12 @@ const pageMeta = isPageMeta(configuredMedia)
 const allMedia = ((await getCollection('media')) as MediaEntry[])
   .filter((entry) => !entry.data.draft)
   .sort((a, b) => dateValue(b.data.completedAt) - dateValue(a.data.completedAt));
+const mediaRoute = Astro.url.pathname.replace(/\/$/, '');
 
 const sections = [
-  { id: 'books', label: '书', description: '已读与重读', types: ['book'] as MediaType[] },
-  { id: 'films', label: '影', description: '电影与剧集', types: ['film', 'series'] as MediaType[] },
-  { id: 'music', label: '音', description: '专辑与播客', types: ['album', 'podcast'] as MediaType[] },
+  { id: 'books', label: ui.media.sections.books, description: ui.media.sections.booksNote, types: ['book'] as MediaType[] },
+  { id: 'films', label: ui.media.sections.films, description: ui.media.sections.filmsNote, types: ['film', 'series'] as MediaType[] },
+  { id: 'music', label: ui.media.sections.music, description: ui.media.sections.musicNote, types: ['album', 'podcast'] as MediaType[] },
 ].map((section) => ({
   ...section,
   items: allMedia.filter((entry) => section.types.includes(entry.data.type)),
@@ -108,12 +112,12 @@ function isPageMeta(value: unknown): value is { title: string; subtitle: string;
       <div class="media-layout">
         <div>
           <header class="media-hero">
-            <p class="media-kicker">Media shelf</p>
+            <p class="media-kicker">{ui.media.shelf}</p>
             <h1 class="media-title">{pageMeta.title}</h1>
             <p class="media-subtitle">{pageMeta.subtitle}</p>
             <p class="media-note">{pageMeta.note}</p>
           </header>
-          <nav class="media-mobile-nav" aria-label="Media sections" data-media-nav>
+          <nav class="media-mobile-nav" aria-label={ui.media.sectionsLabel} data-media-nav>
             {sections.map((section, index) => <a href={`#${section.id}`} aria-current={index === 0 ? 'true' : undefined}>{section.label} <span>{section.items.length}</span></a>)}
           </nav>
           {sections.map((section) => (
@@ -129,16 +133,18 @@ function isPageMeta(value: unknown): value is { title: string; subtitle: string;
                     cover: entry.data.cover,
                     rating: entry.data.rating,
                     href: entry.data.externalUrl,
+                    reviewHref: entry.data.review ? `${mediaRoute}/${entry.id}/` : undefined,
+                    reviewLabel: entry.data.review ? ui.media.readReview : undefined,
                   }))}
                 />
               ) : (
-                <p class="media-empty">Nothing collected here yet.</p>
+                <p class="media-empty">{ui.media.empty}</p>
               )}
             </section>
           ))}
         </div>
-        <nav class="media-nav" aria-label="Media sections" data-media-nav>
-          <p>Browse</p>
+        <nav class="media-nav" aria-label={ui.media.sectionsLabel} data-media-nav>
+          <p>{ui.media.browse}</p>
           {sections.map((section, index) => <a href={`#${section.id}`} aria-current={index === 0 ? 'true' : undefined}><span>{section.label}</span><span>{section.items.length}</span></a>)}
         </nav>
       </div>

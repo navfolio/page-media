@@ -12,10 +12,15 @@ export declare function mediaModule(options?: MediaModuleOptions): {
         href: string;
     };
     collections: string[];
-    routes: {
+    routes: ({
         entrypoint: URL;
         prerender: boolean;
-    }[];
+        pattern?: undefined;
+    } | {
+        pattern: (moduleRoute: string) => string;
+        entrypoint: URL;
+        prerender: boolean;
+    })[];
     scaffold: {
         command: string;
         collection: string;
