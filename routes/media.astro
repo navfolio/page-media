@@ -11,6 +11,7 @@ import {
 import MediaShelf from '@navfolio/mdx-components/MediaShelf.astro';
 
 type MediaType = 'book' | 'film' | 'series' | 'album' | 'podcast';
+type CoverAspect = 'portrait' | 'landscape' | 'square' | 'wide';
 type MediaStatus = 'completed' | 'in-progress' | 'planned' | 'abandoned';
 type MediaEntry = {
   id: string;
@@ -22,6 +23,7 @@ type MediaEntry = {
     completedAt?: Date;
     draft?: boolean;
     cover?: ImageMetadata | string;
+    coverAspect?: CoverAspect;
     rating?: number;
     review?: boolean;
     tags?: string[];
@@ -137,6 +139,7 @@ function isPageMeta(value: unknown): value is { title: string; subtitle: string;
                     creator: entry.data.creator,
                     type: entry.data.type,
                     cover: entry.data.cover,
+                    coverAspect: entry.data.coverAspect,
                     rating: entry.data.rating,
                     href: entry.data.externalUrl,
                     reviewHref: entry.data.review ? `${mediaRoute}/${entry.id}/` : undefined,

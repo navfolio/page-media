@@ -35,6 +35,7 @@ type: book # book | film | series | album | podcast
 status: completed # completed | in-progress | planned | abandoned
 completedAt: 2026-07-20
 cover: "../../assets/media/left-hand-of-darkness.jpg" # local or HTTPS URL
+coverAspect: portrait # portrait | landscape | square | wide; overrides the type default
 rating: 5 # optional; 1–5
 tags: [science-fiction, reread]
 externalUrl: "https://example.com/work"

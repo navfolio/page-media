@@ -32,6 +32,7 @@ creator: ""
 type: book
 status: completed
 completedAt: "${isoDate}"
+coverAspect: portrait
 draft: true
 review: false
 tags: []

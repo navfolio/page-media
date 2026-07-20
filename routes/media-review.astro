@@ -11,6 +11,7 @@ import {
 } from 'virtual:navfolio/page-runtime';
 
 type MediaType = 'book' | 'film' | 'series' | 'album' | 'podcast';
+type CoverAspect = 'portrait' | 'landscape' | 'square' | 'wide';
 type MediaEntry = {
   id: string;
   data: {
@@ -18,6 +19,7 @@ type MediaEntry = {
     creator: string;
     type: MediaType;
     cover?: ImageMetadata | string;
+    coverAspect?: CoverAspect;
     rating?: number;
     tags?: string[];
     completedAt?: Date;
@@ -73,7 +75,11 @@ function parentRoute(pathname: string, id: string) {
       <a class="media-review-back" href={`${mediaRoute}/`}>{ui.media.backToShelf}</a>
       <article>
         <header class="media-review-header">
-          <figure class="media-review-cover" data-media-type={media.data.type}>
+          <figure
+            class="media-review-cover"
+            data-media-type={media.data.type}
+            data-cover-aspect={media.data.coverAspect}
+          >
             {coverSrc ? <img src={coverSrc} alt={`${media.data.title} cover`} /> : <span>{ui.media.types[media.data.type]}</span>}
           </figure>
           <div class="media-review-intro">
@@ -107,6 +113,10 @@ function parentRoute(pathname: string, id: string) {
   .media-review-cover { display: grid; overflow: hidden; place-items: center; aspect-ratio: 2 / 3; margin: 0; border: 1px solid var(--paper-line); border-radius: 8px; background: var(--paper-surface-muted); color: var(--paper-ink-faint); }
   .media-review-cover[data-media-type='film'], .media-review-cover[data-media-type='series'] { aspect-ratio: 16 / 10; }
   .media-review-cover[data-media-type='album'], .media-review-cover[data-media-type='podcast'] { aspect-ratio: 1; }
+  .media-review-cover[data-cover-aspect='portrait'] { aspect-ratio: 2 / 3; }
+  .media-review-cover[data-cover-aspect='landscape'] { aspect-ratio: 16 / 10; }
+  .media-review-cover[data-cover-aspect='square'] { aspect-ratio: 1; }
+  .media-review-cover[data-cover-aspect='wide'] { aspect-ratio: 16 / 9; }
   .media-review-cover img { width: 100%; height: 100%; object-fit: cover; }
   .media-review-cover span, .media-review-kicker, .media-review-details { font-family: var(--font-meta); }
   .media-review-kicker { margin: 0 0 10px; color: var(--paper-accent); font-size: .67rem; letter-spacing: .1em; text-transform: uppercase; }
