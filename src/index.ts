@@ -33,23 +33,9 @@ export function mediaModule(options: MediaModuleOptions = {}) {
       collection: 'media',
       directory: 'src/content/media',
       defaultExtension: 'md' as const,
-      frontmatter: ({ title, isoDate }: { title: string; isoDate: string }) => `---
-title: "${escapeYamlString(title)}"
-creator: ""
-type: book
-status: completed
-completedAt: "${isoDate}"
-coverAspect: portrait
-draft: true
-review: false
-tags: []
----`,
-      body: () => 'Write a short note here, or set review: true to publish this as a full media review.',
+      template: new URL('../templates/default.md', import.meta.url),
     },
   };
 }
 
-function escapeYamlString(value: string) {
-  return value.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
-}
 import { mediaI18n } from './i18n.js';

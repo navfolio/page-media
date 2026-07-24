@@ -20,7 +20,7 @@ export default defineNavfolioConfig({
 ```
 
 Omit the module, or set `enabled: false`, to remove the route, navigation
-target, content collection, and `content:new` scaffold command.
+target, content collection, and scaffold command.
 
 ## Content contract
 
@@ -45,8 +45,18 @@ draft: false
 A short personal note is optional, but recommended.
 ```
 
-Run `bun run content:new -- media work-slug` after registering the module to
-create a draft entry with this frontmatter.
+The package publishes this starter content as `templates/default.md` instead of
+embedding it in TypeScript. Add
+`"media:new": "bun scripts/new-content.ts media"` to the host scripts, then
+create a draft in the default or an explicit output directory:
+
+```bash
+bun run media:new work-slug
+bun run media:new work-slug src/content/drafts
+```
+
+The filename is also used as the initial `title`. Pass `--mdx` when the entry
+needs MDX.
 
 ## WeRead Sync
 

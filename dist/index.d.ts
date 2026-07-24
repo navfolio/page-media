@@ -27,11 +27,7 @@ export declare function mediaModule(options?: MediaModuleOptions): {
         collection: string;
         directory: string;
         defaultExtension: "md";
-        frontmatter: ({ title, isoDate }: {
-            title: string;
-            isoDate: string;
-        }) => string;
-        body: () => string;
+        template: URL;
     };
 };
 //# sourceMappingURL=index.d.ts.map
