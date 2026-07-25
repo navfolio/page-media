@@ -1,9 +1,9 @@
 ---
-title: {{ title | yaml }}
+title: <%= title | yaml %>
 creator: ""
 type: book
 status: completed
-completedAt: {{ isoDate | yaml }}
+completedAt: <%= isoDate | yaml %>
 coverAspect: portrait
 draft: true
 review: false
